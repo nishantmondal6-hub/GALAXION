@@ -1,0 +1,71 @@
+import * as THREE from 'three';
+import './style.css';
+
+const scene = new THREE.Scene();
+
+scene.background = new
+THREE.Color(0x02030b);
+
+const camera = new
+THREE.PerspectiveCamera(
+    75,
+    Window.innerWidth /
+    window.innerHeight,
+    0.1,
+    1000
+
+);
+
+camera.position.z = 5;
+const renderer = newTHREE.WebGLRenderer({ antialias:
+    true });
+
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+
+document.querySelector('#app').appendChild(renderer.domElement);
+
+const geometry = new
+THREE.SphereGeometry(1.5, 48, 48);
+const material = new
+THREE.MeshStandardMaterial({
+    color: 0x3155cc,
+    roughness: 0.8
+
+});
+
+const planet = new
+THREE.Mesh(geometry, material);
+scene.add(planet);
+
+
+const light = new
+THREE.PointLight(0xffffff, 40);
+light.position.set(3, 3, 5);
+scene.add(light);
+
+scene.add(new
+    THREE.AmbientLight(0xffffff, 0.5));
+
+    function animate() {
+        requestAnimationFrame(animate);
+
+        planet.rotation.y += 0.003;
+        planet.rotation.x += 0.001;
+
+        rendererReference.render(scene, camera);
+
+    }
+
+    animate();
+    
+    window.addEventListener('resize', () => {
+        camera.aspect = 
+        window.innerWidth /
+        window.innerHeight;
+            camera.updateProjectionMatrix();
+
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    });
+     

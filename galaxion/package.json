@@ -1,0 +1,21 @@
+{
+  "name": "galaxion",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "dev build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "type":"module",
+  "dependencies": {
+    "three": "^0.187.0"
+    },
+
+  "devDependencies": {
+    "vite": "^8.4.1"
+  }
+
+}
