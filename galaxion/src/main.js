@@ -38,36 +38,25 @@ const planet = new
 THREE.Mesh(geometry, material);
 scene.add(planet);
 
+const moonOrbit = new THREE.Group();
+scene.add(moonOrbit);
+
+const moonGeometry = new THREE.SphereGeometry(0.25, 32, 32);
+
+const moonMaterial = new THREE.MeshStandardMaterial({ color: 0xcccccc, roughness: 1 });
+
+const moon = new THREE.Mesh(moonGeometry, moonMaterial);
+
+moon.position.x = 2.5;
+moonOrbit.add(moon);
+
+
+
 
 const light = new
 THREE.PointLight(0xffffff, 40);
 light.position.set(3, 3, 5);
 scene.add(light);
-
-scene.add(new
-    THREE.AmbientLight(0xffffff, 0.5));
-
-    function animate() {
-        requestAnimationFrame(animate);
-
-        planet.rotation.y += 0.003;
-        planet.rotation.x += 0.001;
-
-        renderer.render(scene, camera);
-
-    }
-
-    animate();
-    
-    window.addEventListener('resize', () => {
-        camera.aspect = 
-        window.innerWidth /
-        window.innerHeight;
-            camera.updateProjectionMatrix();
-
-    renderer.setSize(window.innerWidth, window.innerHeight);
-
-    });
 
 const starGeometry = new THREE.BufferGeometry();
 
@@ -99,3 +88,37 @@ scene.add(stars);
 
 
      
+
+scene.add(new
+    THREE.AmbientLight(0xffffff, 0.5));
+
+    function animate() {
+        requestAnimationFrame(animate);
+
+        planet.rotation.y += 0.003;
+        planet.rotation.x += 0.001;
+
+        stars.rotation.y += 0.0002;
+
+        moonOrbit.rotation.y += 0.005;
+        
+
+
+
+        renderer.render(scene, camera);
+
+    }
+
+    animate();
+    
+    window.addEventListener('resize', () => {
+        camera.aspect = 
+        window.innerWidth /
+        window.innerHeight;
+            camera.updateProjectionMatrix();
+
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    });
+
+
