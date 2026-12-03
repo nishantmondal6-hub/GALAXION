@@ -17,8 +17,8 @@ THREE.PerspectiveCamera(
 );
 
 camera.position.z = 5;
-const renderer = newTHREE.WebGLRenderer({ antialias:
-    true });
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
 
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
@@ -53,7 +53,7 @@ scene.add(new
         planet.rotation.y += 0.003;
         planet.rotation.x += 0.001;
 
-        rendererReference.render(scene, camera);
+        renderer.render(scene, camera);
 
     }
 
@@ -68,4 +68,34 @@ scene.add(new
     renderer.setSize(window.innerWidth, window.innerHeight);
 
     });
+
+const starGeometry = new THREE.BufferGeometry();
+
+const starCount = 1500;
+const starPositions = [];
+
+for (let i = 0; i < starCount; i++) {
+    starPositions.push(
+        (Math.random() - 0.5) * 200,
+        (Math.random() - 0.5) * 200,
+        (Math.random() - 0.5) * 200
+
+    );
+
+}
+
+starGeometry.setAttribute(
+    'position',
+    new THREE.Float32BufferAttribute(starPositions, 3)
+
+);
+const starMaterial = new THREE.PointsMaterial({
+    color: 0xffffff,
+    size: 0.35
+});
+
+const stars = new THREE.Points(starGeometry, starMaterial);
+scene.add(stars);
+
+
      
