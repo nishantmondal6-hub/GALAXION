@@ -50,6 +50,17 @@ const moon = new THREE.Mesh(moonGeometry, moonMaterial);
 moon.position.x = 2.5;
 moonOrbit.add(moon);
 
+const marsGeometry = new THREE.SphereGeometry(0.65, 48, 48);
+
+const marsMaterial = new THREE.MeshStandardMaterial({ color: 0xc75b32, roughness: 0.9 });
+
+const mars = new THREE.Mesh(marsGeometry, marsMaterial);
+
+mars.position.set(-4, 1, -2);
+
+scene.add(mars);
+
+
 
 
 
@@ -101,11 +112,16 @@ scene.add(new
         stars.rotation.y += 0.0002;
 
         moonOrbit.rotation.y += 0.005;
-        
+
+
+
 
 
 
         renderer.render(scene, camera);
+
+        mars.rotation.y += 0.004;
+        
 
     }
 
