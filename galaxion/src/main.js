@@ -86,6 +86,70 @@ const saturnRings = new THREE.Mesh( ringGeometry, ringMaterial );
 saturnRings.rotation.x = Math.PI / 2.5;
 saturn.add(saturnRings);
 
+const spaceship = new THREE.Group();
+
+const bodyGeometry = new THREE.ConeGeometry(0.35, 1.5, 8);
+const bodyMaterial = new THREE.MeshStandardMaterial({ color: 0xaaaaaa, metalness: 0.8, roughness: 0.3 })
+
+const body = new THREE.Mesh(bodyGeometry, bodyMaterial);
+body.rotation.x = -Math.PI / 2;
+spaceship.add(body);
+
+const cockpitGeometry = new THREE.SphereGeometry(0.2, 16, 16);
+const cockpitMaterial = new THREE.MeshStandardMaterial({ color: 0x00ccff, emissive: 0x003355 });
+
+const cockpit = new THREE.Mesh(cockpitGeometry, cockpitMaterial);
+cockpit.position.z = -0.25;
+spaceship.add(cockpit);
+
+spaceship.position.set(0, -2, 0);
+scene.add(spaceship);
+
+const keys = {};
+
+window.addEventListener('keydown', (event) => {
+    keys[event.key.toLowerCase()] = true;
+
+    console.log("KEY PRESSED:", event.key);
+});
+window.addEventListener('keyup', (event) => {
+    keys[event.key.toLowerCase()] = false;
+
+});
+
+function moveSpaceship() {
+    const speed = 0.08;
+
+    if (keys['w'] || keys['arrowup']) {
+        spaceship.position.z -= speed;
+    }
+        
+    if (keys['s'] || keys['arrowdown']) {
+        spaceship.position.z += speed;
+    }
+       
+    if (keys['a'] || keys['arrowleft']) {
+        spaceship.position.x -= speed;
+    }
+        
+    if (keys['d'] || keys['arrowright']) {
+        spaceship.position.x += speed;
+    }
+        
+    if (keys[' ']) {
+        spaceship.position.y += speed;
+    }
+    if (keys['shift']) {
+        spaceship.position.y -= speed;
+        
+    }
+       
+
+}
+
+
+
+
 const light = new
 THREE.PointLight(0xffffff, 40);
 light.position.set(3, 3, 5);
@@ -130,23 +194,16 @@ scene.add(new
 
         planet.rotation.y += 0.003;
         planet.rotation.x += 0.001;
-
-        stars.rotation.y += 0.0002;
-
-        moonOrbit.rotation.y += 0.005;
-
-
-
-
-
-
-        renderer.render(scene, camera);
-
+        
         mars.rotation.y += 0.004;
         saturn.rotation.y += 0.002;
 
+        moonOrbit.rotation.y += 0.005;
 
-
+        moveSpaceship();
+        
+        renderer.render(scene, camera);
+        stars.rotation.y += 0.0002;
     }
 
     animate();
