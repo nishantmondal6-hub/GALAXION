@@ -60,9 +60,31 @@ mars.position.set(-4, 1, -2);
 
 scene.add(mars);
 
+const saturnGeometry = new THREE.SphereGeometry(0.9, 48, 48);
+const saturnMaterial = new THREE.MeshStandardMaterial({
+    color: 0xd6b879,
+    roughness: 0.85
+});
+
+const saturn = new THREE.Mesh( saturnGeometry, saturnMaterial );
+
+saturn.position.set(4, -1, -3);
+scene.add(saturn);
+
+const ringGeometry = new THREE.RingGeometry(1.2, 1.8, 96);
+
+const ringMaterial = new THREE.MeshStandardMaterial({
+    color: 0xc9a66b,
+    side: THREE.DoubleSide,
+    roughness: 0.9
+
+});
+
+const saturnRings = new THREE.Mesh( ringGeometry, ringMaterial );
 
 
-
+saturnRings.rotation.x = Math.PI / 2.5;
+saturn.add(saturnRings);
 
 const light = new
 THREE.PointLight(0xffffff, 40);
@@ -121,7 +143,9 @@ scene.add(new
         renderer.render(scene, camera);
 
         mars.rotation.y += 0.004;
-        
+        saturn.rotation.y += 0.002;
+
+
 
     }
 
